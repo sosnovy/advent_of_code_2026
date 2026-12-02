@@ -1,5 +1,7 @@
 package day2.part1;
 
+import java.util.HashMap;
+
 public class Robot {
 
     private int counter = 0;
@@ -45,5 +47,32 @@ public class Robot {
 
     public int getCounter() {
         return counter;
+    }
+
+    public void maximiseDistance(String input) {
+        var buckets = new HashMap<Character, Integer>();
+        //count of each character
+        for(int i = 0; i < input.length(); i++){
+            buckets.put(input.charAt(i), buckets.getOrDefault(input.charAt(i), 0) +1);
+        }
+        //sort
+        var stringBuilder = new StringBuilder();
+        //start with r
+        appendCharToBuilder(buckets, stringBuilder, 'r');
+        //and then the rest in reverse
+        appendCharToBuilder(buckets, stringBuilder, 'v');
+        appendCharToBuilder(buckets, stringBuilder, 'b');
+        appendCharToBuilder(buckets, stringBuilder, 'g');
+        appendCharToBuilder(buckets, stringBuilder, 'y');
+        appendCharToBuilder(buckets, stringBuilder, 'o');
+
+        insertStringAndCalculate(stringBuilder.toString());
+    }
+
+    private static void appendCharToBuilder(HashMap<Character, Integer> buckets, StringBuilder stringBuilder, Character key) {
+        var value = buckets.get(key);
+        if(value != null){
+            stringBuilder.repeat(key, Math.max(0, buckets.get(key)));
+        }
     }
 }
