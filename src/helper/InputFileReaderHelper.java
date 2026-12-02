@@ -19,4 +19,17 @@ public class InputFileReaderHelper {
         }
         return numbers;
     }
+
+
+    public static String readStringFromFile(String file){
+        var string = new StringBuilder();
+        try(Scanner scanner = new Scanner(new File(file))){
+            while(scanner.hasNextLine()){
+                string.append(scanner.nextLine());
+            }
+        } catch (FileNotFoundException e) {
+            System.err.println("File not found: " + e.getMessage());
+        }
+        return string.toString();
+    }
 }
